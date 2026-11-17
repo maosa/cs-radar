@@ -14,7 +14,7 @@ I left Access Infinity on 4 December 2026 for a new role. CS Radar was a persona
 
 ## Screenshots
 
-Taken from real use, with sensitive details blurred.
+Taken from real use in September 2026, with client names, people and project details blurred.
 
 ### My Tasks
 A weekly task list, tagged by product and project, with completed and flagged states.
@@ -35,11 +35,6 @@ A monthly risk assessment for each client account, with CS lead and client partn
 The stakeholders at a client account, mapped to buying roles.
 
 ![Buyer Matrix](docs/screenshots/buyer-matrix.png)
-
-### Manager view
-Read-only access for a manager, who can comment on tasks, projects and account reviews.
-
-![Manager view](docs/screenshots/manager-view.png)
 
 ### Settings
 Account details, the project list, optional modules, and client accounts.
