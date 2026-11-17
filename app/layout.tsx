@@ -3,8 +3,8 @@ import './globals.css'
 import { APP_NAME } from '@/lib/app-config'
 
 export const metadata: Metadata = {
-  title: `${APP_NAME} — Access Infinity`,
-  description: `${APP_NAME} for Access Infinity teams`,
+  title: APP_NAME,
+  description: `${APP_NAME}: a customer success workspace`,
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

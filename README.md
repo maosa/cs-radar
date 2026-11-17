@@ -1,16 +1,28 @@
-# Task Tracker
+# CS Radar
 
-A week-oriented task management tool for structured personal productivity and team review.
+> **Retired: December 2026.** This repository is kept as a reference. There is no live deployment, and the hosting (Vercel) and database (Supabase) projects have been deleted.
+
+CS Radar was a workspace I designed, built and used every day as a Client Success Manager at Access Infinity, from July 2025 to December 2026. It brought together the parts of customer-success work that usually live in separate spreadsheets and notes: weekly tasks, project status, monthly account-health reviews, and stakeholder maps for each client. A manager could follow along and comment.
+
+## Why it's no longer live
+
+I left Access Infinity on 4 December 2026 for a new role. CS Radar was a personal tool, not a company system, so it was shut down when I left:
+
+- All production data was exported (CSV files and a full database dump) and handed over to Access Infinity.
+- The Vercel and Supabase projects were then deleted.
+- **This repository contains no client data.** Client names in the docs have been replaced with fictional ones, and the screenshots below have names, people and comments blurred.
 
 ## Screenshots
 
+Taken from real use, with sensitive details blurred.
+
 ### My Tasks
-Weekly task list, tagged by product and project, with completed and flagged states.
+A weekly task list, tagged by product and project, with completed and flagged states.
 
 ![My Tasks](docs/screenshots/my-tasks.png)
 
 ### Project Tracker
-A weekly status line for each project.
+A one-line weekly status for each project.
 
 ![Project Tracker](docs/screenshots/project-tracker.png)
 
@@ -20,103 +32,89 @@ A monthly risk assessment for each client account, with CS lead and client partn
 ![Account Health](docs/screenshots/account-health.png)
 
 ### Buyer Matrix
-Stakeholders at a client account, mapped to buying roles.
+The stakeholders at a client account, mapped to buying roles.
 
 ![Buyer Matrix](docs/screenshots/buyer-matrix.png)
 
+### Manager view
+Read-only access for a manager, who can comment on tasks, projects and account reviews.
+
+![Manager view](docs/screenshots/manager-view.png)
+
 ### Settings
-Account details and the project list used across My Tasks and Project Tracker.
+Account details, the project list, optional modules, and client accounts.
 
 ![Settings](docs/screenshots/settings.png)
 
-### Settings — Account Health
-Optional modules and the client accounts used in Account Health and Buyer Matrix.
+![Settings: Account Health](docs/screenshots/settings-account-health.png)
 
-![Settings — Account Health](docs/screenshots/settings-account-health.png)
+## What it did
 
-## What it does
-
-Task Tracker organises work into weekly columns, giving you a clear view of what you're working on, what's been completed, and what's carried forward. Each task is tagged by product area and project, making it easy to filter and review work by team or initiative.
-
-Key features:
-
-- **Weekly task table** — tasks are organised by week, with navigation to move between past and future weeks
-- **Product and project tagging** — every task is associated with a product area (AH, NURO, EH) and a project from your personal project list
-- **Task states** — tasks can be marked complete, flagged for attention, or moved to a future week
-- **Notes and comments** — each task supports a private notes field and a comments thread, intended for async feedback between a team member and their manager
-- **Manager view** — users can invite a manager to view their task list in read-only mode; managers can leave comments on individual tasks
-- **Settings** — manage your project list, account details, and manager relationships from a dedicated settings page
-
-## How it works
-
-Every user has a single account with two contexts: their own task list (owner) and a manager view (where they can see the task lists of people who have invited them). A user can operate in both contexts simultaneously — for example, managing their own tasks while also reviewing a direct report's list.
+- **My Tasks.** Tasks are organised into weeks, and you can move between past and future weeks. Each task has a product area and a project. Tasks can be marked complete, flagged, or moved to another week, and can be filtered, grouped and reordered by drag and drop. Each task also has private notes and a comment thread.
+- **Project Tracker.** A short weekly status line for each project, so you can see how a project developed over the weeks.
+- **Account Health.** A monthly checklist of risk questions for each client account, covering engagement, stakeholders, strategic fit, operational and commercial risk, plus a risk matrix. Each answer has a comment from the CS lead and one from the client partner. Renewal date, last engagement and engagement type are tracked too. You can copy the previous month's answers forward.
+- **Buyer Matrix.** One row per stakeholder at each client, marking their roles: economic buyer, technical buyer, user buyer, coach/champion, gatekeeper, influencer.
+- **Manager view.** A user invites a manager by email. The manager gets read-only access to that user's workspace and can comment, and comments appear in real time.
+- **CSV export** for tasks, project tracker and account health.
 
 ## Tech stack
 
-- **Next.js 16** (App Router) — React framework with server components and server actions
-- **Supabase** — PostgreSQL database with Row-Level Security, Auth, and PostgREST API
-- **TanStack Query v5** — client-side data fetching, caching, and optimistic updates
-- **Tailwind CSS v4** — utility-first styling
-- **@dnd-kit** — accessible drag-and-drop for task and project reordering
+- **Next.js 16** (App Router): server components and server actions
+- **Supabase**: PostgreSQL with row-level security, Auth, Realtime
+- **TanStack Query v5**: client-side caching and optimistic updates
+- **Tailwind CSS v4**
+- **@dnd-kit**: drag-and-drop reordering
+- Hosted on **Vercel** while it was live
 
-## Getting started
+The design and implementation notes I wrote while building the app are in [`SPEC.md`](SPEC.md).
+
+## Running it yourself
+
+The code still works if you want to run your own copy.
 
 ### Prerequisites
 
 - Node.js 18+
-- A [Supabase](https://supabase.com) project (free tier is sufficient)
+- A [Supabase](https://supabase.com) project (the free tier is enough)
 
 ### Setup
 
 ```bash
-# 1. Clone the repo
-git clone <repo-url>
-cd task-tracker
-
-# 2. Install dependencies
+git clone https://github.com/maosa/cs-radar.git
+cd cs-radar
 npm install
-
-# 3. Configure environment
-cp .env.example .env.local
-# Edit .env.local and fill in the values (see below)
-
-# 4. Start the dev server
+cp .env.example .env.local   # then fill in the values below
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000).
 
 ### Environment variables
 
 | Variable | Description |
 |---|---|
-| `NEXT_PUBLIC_SUPABASE_URL` | Your Supabase project URL (from Project Settings → API) |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon/public key (safe to expose client-side) |
-| `NEXT_PUBLIC_AUTH_ENFORCED` | Set to `true` to require login; `false` to disable auth (dev only) |
-| `NEXT_PUBLIC_SITE_URL` | Canonical app URL — used for auth email redirect links |
-| `SUPABASE_SERVICE_ROLE_KEY` | Service role key — bypasses RLS; only used in scripts, never commit the real value |
+| `NEXT_PUBLIC_SUPABASE_URL` | Your Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon/public key |
+| `NEXT_PUBLIC_AUTH_ENFORCED` | `true` to require login; `false` disables auth (local dev only) |
+| `NEXT_PUBLIC_SITE_URL` | The app's URL, used in auth email links |
+| `SUPABASE_SERVICE_ROLE_KEY` | Only used by `scripts/import-tasks.mjs`. Never commit it. |
 
-All variables are documented in [`.env.example`](.env.example).
+### Database
 
-### Database setup
+Migrations were applied by hand in the Supabase SQL editor while the app was live. To set up a new database:
 
-Apply the SQL migrations in `supabase/migrations/` to your Supabase project using the SQL Editor or Supabase CLI. Run them in alphabetical order.
+1. Run `supabase/schema.sql`.
+2. Run `supabase/auth_enforcement.sql` and the `add_*` and `fix_*` scripts in `supabase/`. Skip `schema_open_mode.sql`: it disables login and was only for early local development.
+3. Run the files in `supabase/migrations/`: the timestamped ones in order, then the rest.
 
-### Importing historical tasks
-
-If you have a `tasks_archive.csv` export, you can bulk-import it:
+### Importing tasks from CSV (optional)
 
 ```bash
-npm run import
+TARGET_EMAIL=you@example.com npm run import
 ```
 
-The script reads `.env.local` for credentials and expects the CSV to be in the project root. See [`scripts/import-tasks.mjs`](scripts/import-tasks.mjs) for the expected column format.
+This reads `tasks_archive.csv` from the project root. The expected columns are described in [`scripts/import-tasks.mjs`](scripts/import-tasks.mjs).
 
-## Deployment
+## Author
 
-The app is designed to deploy on [Vercel](https://vercel.com):
-
-1. Push the repo to GitHub and connect it to a Vercel project.
-2. Set the environment variables in Vercel → Project → Settings → Environment Variables.
-3. Set `NEXT_PUBLIC_SITE_URL` to your production URL (e.g. `https://tasks.example.com`).
-4. Set `NEXT_PUBLIC_AUTH_ENFORCED=true` in all non-local environments.
+Built by Andreas Maos.

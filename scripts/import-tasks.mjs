@@ -127,7 +127,8 @@ async function main() {
   });
 
   // 1. Look up target user
-  const TARGET_EMAIL = 'you@example.com';
+  const TARGET_EMAIL = process.env.TARGET_EMAIL || env.TARGET_EMAIL;
+  if (!TARGET_EMAIL) { console.error('ERROR: Set TARGET_EMAIL (env or .env.local) to the email of the user to import tasks for'); process.exit(1); }
   const { data: users, error: userErr } = await supabase
     .from('users')
     .select('id')

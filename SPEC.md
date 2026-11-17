@@ -1,6 +1,6 @@
 # Task Tracker — Product Design & Engineering Specification
 
-**Access Infinity · Version 1.4 · May 2026**
+**Version 1.5 · May 2026** — written while building the app; kept as a record of how it was designed.
 
 > This document is the authoritative reference for the Task Tracker web application. It is written to be self-contained so that any agentic AI coding tool or developer can pick up the project at any point and continue development without additional context.
 
@@ -29,7 +29,7 @@
 
 ## 1. Project Overview
 
-Task Tracker is a personal productivity web application built for internal use at Access Infinity. It replaces ad-hoc use of Notion and Excel with a purpose-built, week-oriented task management tool that supports structured review between a team member (Admin user) and their manager (Manager user).
+Task Tracker is a personal productivity web application built for my own work as a Client Success Manager. It replaces ad-hoc use of Notion and Excel with a purpose-built, week-oriented task management tool that supports structured review between a team member (Admin user) and their manager (Manager user).
 
 Every user has a single account with two contexts: their own task list (where they are the owner) and a manager view (where they see task lists of people who have invited them). A user can be both simultaneously — for example, a manager who has their own personal task list and also reviews their direct reports' lists. The architecture is designed to scale to hundreds or thousands of users with minimal refactoring.
 
@@ -519,7 +519,7 @@ Accessible at `/manager/[adminUserId]/tasks`. The view is identical to the owner
 
 ### 9.1 Color Palette
 
-Colors are drawn from Access Infinity's PowerPoint brand palette. The application uses a muted professional dashboard aesthetic: light background, white surfaces, navy primary, teal accent.
+The application uses a muted professional dashboard aesthetic: light background, white surfaces, navy primary, teal accent.
 
 | Token | Hex | Usage |
 |---|---|---|
@@ -795,7 +795,7 @@ Drag-and-drop reordering within a week column persists sort order to the databas
 
 ---
 
-*Task Tracker Specification · Access Infinity · v1.4 · May 2026*
+*CS Radar (formerly Task Tracker) specification · May 2026*
 
 *Update this document as decisions are made or requirements change. Version the file (v1.5, v1.6, etc.) with a brief change note when significant updates are made.*
 
@@ -3636,4 +3636,4 @@ In `ProjectDetails.tsx` (and mirrored in the manager variant), add a Supabase Re
 
 ---
 
-*Task Tracker Specification · Access Infinity · v1.5 · May 2026*
+*CS Radar (formerly Task Tracker) specification · May 2026*
