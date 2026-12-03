@@ -78,13 +78,27 @@ The code still works if you want to run your own copy.
 git clone https://github.com/maosa/cs-radar.git
 cd cs-radar
 npm install
-cp .env.example .env.local   # then fill in the values below
+```
+
+Create a file called `.env.local` in the project root with the variables below, then start the app:
+
+```bash
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
 ### Environment variables
+
+Put these in `.env.local`, one per line (`NAME=value`). The file is gitignored, so your keys stay out of the repo.
+
+```bash
+NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+NEXT_PUBLIC_AUTH_ENFORCED=true
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
+```
 
 | Variable | Description |
 |---|---|
